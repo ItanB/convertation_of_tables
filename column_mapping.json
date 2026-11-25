@@ -1,0 +1,538 @@
+{
+  "port": {
+    "role": "port",
+    "aliases": ["PORT"],
+    "separators": ["/", ";", "|", "、", "\\", ","]
+  },
+  "pol": {
+    "role": "pol",
+    "aliases": ["POL", "POL FULL NAME", "始发港\nПорт выхода", "Port of Loading", "Порт отправления", "Порт погрузки"],
+    "separators": ["/", ";", "|", "、", "\\", ","]
+  },
+  "pod": {
+    "role": "pod",
+    "aliases": ["POD", "POD FULL NAME", "目的港\nПорт прибытия", "Port of Discharge", "Порт назначения"],
+    "separators": ["/", ";", "|", "、", "\\", ","]
+  },
+  "line": {
+    "role": "line",
+    "aliases": ["CARRIER", "Line", "Line Name"]
+  },
+  "special": {
+    "role": "special",
+    "aliases": ["适用航次\nСудно", "Valid fromValid from", "RemarkRemark"]
+  },
+  "start_date": {
+    "role": "start_date",
+    "aliases": ["EFFECTIVE FROM", "StartData", "Valid from", "Дата начала", "Start Date"]
+  },
+  "end_date": {
+    "role": "end_date",
+    "aliases": ["EFFECTIVE TO", "Дата окончания", "Valid to", "End Date"]
+  },
+  "incoterms": {
+    "role": "incoterms",
+    "aliases": ["INCOTERMS", "Freight terms", "Freight Terms", "Условия фрахта", "Тип сервиса", "Terms"]
+  },
+  "pol_terms": {
+    "role": "pol_terms",
+    "aliases": ["POL TERMS", "POL Terms", "IN", "Условия POL", "FI/LI", "POL basis"]
+  },
+  "pod_terms": {
+    "role": "pod_terms",
+    "aliases": ["POD TERMS", "POD Terms", "OUT", "Условия POD", "FO/LO", "POD basis"]
+  },
+  "container_size": {
+    "role": "container_size",
+    "aliases": ["CONTAINER SIZE", "SIZE", "Размер контейнера"]
+  },
+  "container_type": {
+    "role": "container_type",
+    "aliases": ["CONTAINER TYPE", "TYPE", "Тип", "Container Type"],
+    "type_map": {
+      "20'DC": { "size": "20", "type": "DC" },
+      "40'HC": { "size": "40", "type": "HC" },
+      "45'HC": { "size": "45", "type": "HC" },
+      "20GP": { "size": "20", "type": "DC" },
+      "40HQ": { "size": "40", "type": "HC" },
+      "DC20": { "size": "20", "type": "DC" },
+      "HC40": { "size": "40", "type": "HC" },
+      "20'DC COC": { "size": "20", "type": "DC", "owner": "COC" },
+      "40'HC COC": { "size": "40", "type": "HC", "owner": "COC" },
+      "20'DC SOC": { "size": "20", "type": "DC", "owner": "SOC" },
+      "40'HC SOC": { "size": "40", "type": "HC", "owner": "SOC" },
+      "20'TK SOC": { "size": "20", "type": "TK", "owner": "SOC" }
+    }
+  },
+  "container_owner": {
+    "role": "container_owner",
+    "aliases": [
+      "OWNER",
+      "CONTAINER OWNER",
+      "CONTAINER OWNERSHIP",
+      "CONTAINER OWNESHIP",
+      "Принадлежность контейнера",
+      "COC/SOC"
+    ]
+  },
+  "rate_fifo": {
+    "role": "rate_dynamic",
+    "aliases": ["FIFO", "FIFO rate", "FIFO (excl. OTHC, ODF, ERF per container)", "Фрахт FIFO"],
+    "pol_terms": "FI",
+    "pod_terms": "FO",
+    "default_owner": "COC",
+    "default_special": ""
+  },
+  "rate_filo": {
+    "role": "rate_dynamic",
+    "aliases": ["FILO", "FILO rate", "FILO (incl. DTHC, DDF, ERF per container)", "Фрахт FILO"],
+    "pol_terms": "FI",
+    "pod_terms": "LO",
+    "default_owner": "COC",
+    "default_special": ""
+  },
+  "rate_lifo": {
+    "role": "rate_dynamic",
+    "aliases": ["LIFO", "LIFO rate", "LIFO (incl. OTHC, ODF, ERF per container)", "Фрахт LIFO"],
+    "pol_terms": "LI",
+    "pod_terms": "FO",
+    "default_owner": "COC",
+    "default_special": ""
+  },
+  "rate_lilo": {
+    "role": "rate_dynamic",
+    "aliases": ["LILO", "LILO rate", "Фрахт LILO"],
+    "pol_terms": "LI",
+    "pod_terms": "LO",
+    "default_owner": "COC",
+    "default_special": ""
+  },
+  "rate_dynamic": {
+    "role": "rate_dynamic",
+    "aliases": ["rate", "Rate", "Freight", "Ставка", "Ocean Freight"],
+    "default_owner": "COC",
+    "default_special": ""
+  },
+  "20dc_coc": {
+    "role": "rate",
+    "aliases": [
+      "20'DC COC",
+      "20GP\n（COC）",
+      "20DC COC",
+      "20'COC",
+      "20'DC COC *",
+      "IMPORT COC 'USD20' ",
+      "IMPORT COC 'USD 20'",
+      "EXPORT COC 'USD 20'",
+      "EXPORT COC 20'",
+      "POL VCT Commercial /VFP Fishery EXPORT COC 20'",
+      "VCT Commercial /VFP Fishery EXPORT COC 20'",
+      "POL VCT Commercial / VFP Fishery EXPORT COC 20'",
+      "VCT Commercial / VFP Fishery EXPORT COC 20'",
+      "20'DCCOC",
+      "COC 20GP",
+      "20GP COC",
+      "COC 20'DC",
+      "Стоимость перевозки за\n20'DC (COC), долл. США"
+    ],
+    "size": "20",
+    "type": "DC",
+    "owner": "COC",
+    "special": ""
+  },
+  "20dc_coc_dropEkaterinburg": {
+    "role": "rate",
+    "aliases": ["20'DC COC drop off Ekaterinburg", "20dc_coc_dropEkaterinburg"],
+    "size": "20",
+    "type": "DC",
+    "owner": "COC",
+    "special": "drop off Ekaterinburg"
+  },
+  "20dc_coc_dropIrkutsk": {
+    "role": "rate",
+    "aliases": ["20'DC COC drop off Irkutsk", "20dc_coc_dropIrkutsk"],
+    "size": "20",
+    "type": "DC",
+    "owner": "COC",
+    "special": "drop off Irkutsk"
+  },
+  "20dc_coc_dropKrasnoyarsk": {
+    "role": "rate",
+    "aliases": ["20'DC COC drop off Krasnoyarsk", "20dc_coc_dropKrasnoyarsk"],
+    "size": "20",
+    "type": "DC",
+    "owner": "COC",
+    "special": "drop off Krasnoyarsk"
+  },
+  "20dc_coc_dropMoscow": {
+    "role": "rate",
+    "aliases": [
+      "20'DC COC drop off Moscow",
+      "20dc_coc_dropMoscow",
+      "IMPORT COC Drop off MOSCOW 20'",
+      "IMPORT COC <br>Drop off MOSCOW 20'"
+    ],
+    "size": "20",
+    "type": "DC",
+    "owner": "COC",
+    "special": "drop off Moscow"
+  },
+  "20dc_coc_dropNovosibirsk": {
+    "role": "rate",
+    "aliases": [
+      "20'DC COC drop off Novosibirsk",
+      "20dc_coc_dropNovosibirsk",
+      "IMPORT COC Drop off NOVOSIBIRSK 20'",
+      "IMPORT COC <br>Drop off NOVOSIBIRSK 20'"
+    ],
+    "size": "20",
+    "type": "DC",
+    "owner": "COC",
+    "special": "drop off Novosibirsk"
+  },
+  "20dc_coc_dropSt.Petersburg": {
+    "role": "rate",
+    "aliases": ["20'DC COC drop off St.Petersburg", "20dc_coc_dropSt.Petersburg"],
+    "size": "20",
+    "type": "DC",
+    "owner": "COC",
+    "special": "drop off St.Petersburg"
+  },
+  "20dc_soc": {
+    "role": "rate",
+    "aliases": [
+      "20'DC SOC",
+      "20GP\n（SOC）",
+      "20'DC SOC *",
+      "IMPORT SOC 'USD 20'",
+      "EXPORT SOC 'USD 20'",
+      "EXPORT SOC 20'",
+      "POL VCT Commercial / VFP Fishery EXPORT SOC 20'",
+      "VCT Commercial / VFP Fishery EXPORT SOC 20'",
+      "20'DCSOC",
+      "SOC 20GP",
+      "20GP SOC",
+      "SOC 20'DC"
+    ],
+    "size": "20",
+    "type": "DC",
+    "owner": "SOC",
+    "special": ""
+  },
+  "20ref_coc": {
+    "role": "rate",
+    "aliases": [
+      "20RF \n（COC）",
+      "20'RF COC",
+      "20ref_coc",
+      "IMPORT COC 'USD 20'REF",
+      "EXPORT COC 'USD 20'REF",
+      "EXPORT COC 20'REF",
+      "POL VCT Commercial /VFP Fishery EXPORT COC 20'REF",
+      "VCT Commercial /VFP Fishery EXPORT COC 20'REF",
+      "POL VCT Commercial / VFP Fishery EXPORT COC 20'REF",
+      "VCT Commercial / VFP Fishery EXPORT COC 20'REF",
+      "COC 20RF",
+      "20RF COC",
+      "COC 20'RF"
+    ],
+    "size": "20",
+    "type": "RF",
+    "owner": "COC",
+    "special": ""
+  },
+  "20ref_soc": {
+    "role": "rate",
+    "aliases": [
+      "20RF \n（SOC）",
+      "20'RF SOC",
+      "20ref_soc",
+      "IMPORT SOC 'USD 20'REF",
+      "EXPORT SOC 'USD 20'REF",
+      "EXPORT SOC 20'REF",
+      "POL VCT Commercial / VFP Fishery EXPORT SOC 20'REF",
+      "VCT Commercial / VFP Fishery EXPORT SOC 20'REF",
+      "SOC 20RF",
+      "20RF SOC",
+      "SOC 20'RF"
+    ],
+    "size": "20",
+    "type": "RF",
+    "owner": "SOC",
+    "special": ""
+  },
+  "20TK_soc": {
+    "role": "rate",
+    "aliases": [
+      "20'TK SOC",
+      "20TK\n（SOC）",
+      "SOC 20TK",
+      "20TK SOC",
+      "SOC 20'TK"
+    ],
+    "size": "20",
+    "type": "TK",
+    "owner": "SOC",
+    "special": ""
+  },
+  "40hc_coc": {
+    "role": "rate",
+    "aliases": [
+      "40'HC COC",
+      "40HC\n（COC）",
+      "40'COC",
+      "40'HC COC*",
+      "IMPORT COC 'USD40' ",
+      "IMPORT COC 'USD 40'",
+      "EXPORT COC 'USD 40'",
+      "EXPORT COC 40'",
+      "POL VCT Commercial /VFP Fishery EXPORT COC 40'",
+      "VCT Commercial /VFP Fishery EXPORT COC 40'",
+      "POL VCT Commercial / VFP Fishery EXPORT COC 40'",
+      "VCT Commercial / VFP Fishery EXPORT COC 40'",
+      "40'HCCOC",
+      "COC 40HC",
+      "40HC COC",
+      "COC 40'H C",
+      "COC 40'HC",
+      "Стоимость перевозки за\n40' HC (COC), долл. США"
+    ],
+    "size": "40",
+    "type": "HC",
+    "owner": "COC",
+    "special": ""
+  },
+  "40hc_coc_dropEkaterinburg": {
+    "role": "rate",
+    "aliases": ["40'HC COC drop off Ekaterinburg", "40hc_coc_dropEkaterinburg"],
+    "size": "40",
+    "type": "HC",
+    "owner": "COC",
+    "special": "drop off Ekaterinburg"
+  },
+  "40hc_coc_dropIrkutsk": {
+    "role": "rate",
+    "aliases": ["40'HC COC drop off Irkutsk", "40hc_coc_dropIrkutsk"],
+    "size": "40",
+    "type": "HC",
+    "owner": "COC",
+    "special": "drop off Irkutsk"
+  },
+  "40hc_coc_dropKrasnoyarsk": {
+    "role": "rate",
+    "aliases": ["40'HC COC drop off Krasnoyarsk", "40hc_coc_dropKrasnoyarsk"],
+    "size": "40",
+    "type": "HC",
+    "owner": "COC",
+    "special": "drop off Krasnoyarsk"
+  },
+  "40hc_coc_dropMoscow": {
+    "role": "rate",
+    "aliases": [
+      "40'HC COC drop off Moscow",
+      "40hc_coc_dropMoscow",
+      "IMPORT COC Drop off MOSCOW 40'",
+      "IMPORT COC <br>Drop off MOSCOW 40'"
+    ],
+    "size": "40",
+    "type": "HC",
+    "owner": "COC",
+    "special": "drop off Moscow"
+  },
+  "40hc_coc_dropNovosibirsk": {
+    "role": "rate",
+    "aliases": [
+      "40'HC COC drop off Novosibirsk",
+      "40hc_coc_dropNovosibirsk",
+      "IMPORT COC Drop off NOVOSIBIRSK 40'",
+      "IMPORT COC <br>Drop off NOVOSIBIRSK 40'"
+    ],
+    "size": "40",
+    "type": "HC",
+    "owner": "COC",
+    "special": "drop off Novosibirsk"
+  },
+  "40hc_coc_dropSt.Petersburg": {
+    "role": "rate",
+    "aliases": ["40'HC COC drop off St.Petersburg", "40hc_coc_dropSt.Petersburg"],
+    "size": "40",
+    "type": "HC",
+    "owner": "COC",
+    "special": "drop off St.Petersburg"
+  },
+  "40hc_soc": {
+    "role": "rate",
+    "aliases": [
+      "40'HC SOC",
+      "40HC\n（SOC）",
+"40'HC SOC*",
+"IMPORT SOC 'USD 40'",
+"EXPORT SOC 'USD 40'",
+"EXPORT SOC 40'",
+"POL VCT Commercial / VFP Fishery EXPORT SOC 40'",
+"VCT Commercial / VFP Fishery EXPORT SOC 40'",
+"40'HCSOC",
+"SOC 40HC",
+"40HC SOC",
+"SOC 40'HC"
+],
+"size": "40",
+"type": "HC",
+"owner": "SOC",
+"special": ""
+},
+"40ref_coc": {
+"role": "rate",
+"aliases": [
+"40RF \n（COC）",
+"40'RF COC",
+"40ref_coc",
+"IMPORT COC 'USD 40'REF",
+"EXPORT COC 'USD 40'REF",
+"EXPORT COC 40'REF",
+"POL VCT Commercial /VFP Fishery EXPORT COC 40'REF",
+"VCT Commercial /VFP Fishery EXPORT COC 40'REF",
+"POL VCT Commercial / VFP Fishery EXPORT COC 40'REF",
+"VCT Commercial / VFP Fishery EXPORT COC 40'REF",
+"COC 40RF",
+"40RF COC",
+"COC 40'RF"
+],
+"size": "40",
+"type": "RF",
+"owner": "COC",
+"special": ""
+},
+"40ref_soc": {
+"role": "rate",
+"aliases": [
+"40RF \n（SOC）",
+"40'RF SOC",
+"40ref_soc",
+"IMPORT SOC 'USD 40'REF",
+"EXPORT SOC 'USD 40'REF",
+"EXPORT SOC 40'REF",
+"POL VCT Commercial / VFP Fishery EXPORT SOC 40'REF",
+"VCT Commercial / VFP Fishery EXPORT SOC 40'REF",
+"SOC 40RF",
+"40RF SOC",
+"SOC 40'RF"
+],
+"size": "40",
+"type": "RF",
+"owner": "SOC",
+"special": ""
+},
+"vct_coc_20": {
+"role": "rate",
+"aliases": ["VCT Commercial / VFP Fishery 20'"],
+"size": "20",
+"type": "DC",
+"owner": "COC",
+"special": ""
+},
+"vct_coc_40": {
+"role": "rate",
+"aliases": ["VCT Commercial / VFP Fishery 40'"],
+"size": "40",
+"type": "HC",
+"owner": "COC",
+"special": ""
+},
+"vct_coc_20ref": {
+"role": "rate",
+"aliases": ["VCT Commercial / VFP Fishery 20'REF"],
+"size": "20",
+"type": "RF",
+"owner": "COC",
+"special": ""
+},
+"vct_coc_40ref": {
+"role": "rate",
+"aliases": ["VCT Commercial / VFP Fishery 40'REF"],
+"size": "40",
+"type": "RF",
+"owner": "COC",
+"special": ""
+},
+"drop_moscow_20": {
+"role": "rate",
+"aliases": ["DROP OFF MOSCOW 20'"],
+"size": "20",
+"type": "DC",
+"owner": "COC",
+"special": "drop off Moscow"
+},
+"drop_moscow_40": {
+"role": "rate",
+"aliases": ["DROP OFF MOSCOW 40'"],
+"size": "40",
+"type": "HC",
+"owner": "COC",
+"special": "drop off Moscow"
+},
+"drop_novosibirsk_20": {
+"role": "rate",
+"aliases": ["DROP OFF NOVOSIBIRSK 20'"],
+"size": "20",
+"type": "DC",
+"owner": "COC",
+"special": "drop off Novosibirsk"
+},
+"drop_novosibirsk_40": {
+"role": "rate",
+"aliases": ["DROP OFF NOVOSIBIRSK 40'"],
+"size": "40",
+"type": "HC",
+"owner": "COC",
+"special": "drop off Novosibirsk"
+},
+"drop_ekaterinburg_20": {
+"role": "rate",
+"aliases": ["DROP OFF EKATERINBURG 20'"],
+"size": "20",
+"type": "DC",
+"owner": "COC",
+"special": "drop off Ekaterinburg"
+},
+"drop_ekaterinburg_40": {
+"role": "rate",
+"aliases": ["DROP OFF EKATERINBURG 40'"],
+"size": "40",
+"type": "HC",
+"owner": "COC",
+"special": "drop off Ekaterinburg"
+},
+"import_soc_20": {
+"role": "rate",
+"aliases": ["IMPORT SOC (FI/LO) 20'"],
+"size": "20",
+"type": "DC",
+"owner": "SOC",
+"special": ""
+},
+"import_soc_40": {
+"role": "rate",
+"aliases": ["IMPORT SOC (FI/LO) 40'"],
+"size": "40",
+"type": "HC",
+"owner": "SOC",
+"special": ""
+},
+"import_soc_20ref": {
+"role": "rate",
+"aliases": ["IMPORT SOC (FI/LO) 20'REF"],
+"size": "20",
+"type": "RF",
+"owner": "SOC",
+"special": ""
+},
+"import_soc_40ref": {
+"role": "rate",
+"aliases": ["IMPORT SOC (FI/LO) 40'REF"],
+"size": "40",
+"type": "RF",
+"owner": "SOC",
+"special": ""
+}
+}
